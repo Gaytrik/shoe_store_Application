@@ -39,7 +39,7 @@ public class AddressController {
 
     @PutMapping("/{id}")
     public ApiResponse<AddressResponse> update(Authentication a, @PathVariable String id,
-                                               @Valid @RequestBody AddressRequest r) {
+            @Valid @RequestBody AddressRequest r) {
         return ApiResponse.ok("Address updated", service.update(a.getName(), id, r));
     }
 
@@ -48,4 +48,4 @@ public class AddressController {
         service.delete(a.getName(), id);
         return ApiResponse.ok("Address deleted", null);
     }
-}
+}// complete
