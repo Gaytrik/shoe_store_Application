@@ -1,7 +1,8 @@
 import axios from "axios";
 
 const storeClient = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || "http://localhost:8081",
+  //baseURL: import.meta.env.VITE_API_URL || "http://localhost:8081",
+  baseURL: import.meta.env.VITE_API_URL || "https://shoe-store-application.onrender.com",
 });
 
 storeClient.interceptors.request.use((config) => {
