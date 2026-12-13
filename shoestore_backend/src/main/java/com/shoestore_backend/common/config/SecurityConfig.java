@@ -34,10 +34,16 @@ public class SecurityConfig {
                 .authorizeHttpRequests(a -> a
                         .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
                         .requestMatchers("/api/v1/auth/admin/login", "/api/v1/auth/login",
-                                "/api/v1/auth/register", "/api/v1/auth/logout").permitAll()
-                        .requestMatchers("/actuator/health", "/swagger-ui/**", "/swagger-ui.html", "/v3/api-docs/**").permitAll()
+                                "/api/v1/auth/register", "/api/v1/auth/logout")
+                        .permitAll()
+                        // .requestMatchers("/actuator/health", "/swagger-ui/**", "/swagger-ui.html",
+                        // "/v3/api-docs/**").permitAll()
+                        .requestMatchers("/", "/actuator/health", "/swagger-ui/**",
+                                "/swagger-ui.html", "/v3/api-docs/**")
+                        .permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/v1/banners/**", "/api/v1/coupons/available",
-                                "/api/v1/products/**", "/api/v1/categories/**").permitAll()
+                                "/api/v1/products/**", "/api/v1/categories/**")
+                        .permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/v1/payments/razorpay/webhook").permitAll()
                         .requestMatchers("/api/v1/admin/**").hasRole("ADMIN")
                         .requestMatchers("/api/v1/user/**").hasRole("USER")
@@ -46,12 +52,14 @@ public class SecurityConfig {
                         .authenticationEntryPoint((req, res, ex) -> {
                             res.setStatus(HttpStatus.UNAUTHORIZED.value());
                             res.setContentType("application/json");
-                            res.getWriter().write("{\"success\":false,\"message\":\"Authentication required\",\"errorCode\":\"UNAUTHORIZED\"}");
+                            res.getWriter().write(
+                                    "{\"success\":false,\"message\":\"Authentication required\",\"errorCode\":\"UNAUTHORIZED\"}");
                         })
                         .accessDeniedHandler((req, res, ex) -> {
                             res.setStatus(HttpStatus.FORBIDDEN.value());
                             res.setContentType("application/json");
-                            res.getWriter().write("{\"success\":false,\"message\":\"Access denied\",\"errorCode\":\"ACCESS_DENIED\"}");
+                            res.getWriter().write(
+                                    "{\"success\":false,\"message\":\"Access denied\",\"errorCode\":\"ACCESS_DENIED\"}");
                         }))
                 .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class);
         return http.build();
